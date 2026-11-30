@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f5">
+  <meta name="description" content="A campus community portal to report, find, and reunite lost belongings.">
+  <title>Foundry — Campus Lost & Found</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Foundry home"><span class="brand-mark">f</span><span>foundry<span class="brand-dot">.</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="home">Browse items</button>
+      <button class="nav-link" data-page="dashboard" id="dashboard-link" hidden>My dashboard</button>
+      <button class="nav-link" data-page="admin" id="admin-link" hidden>Admin</button>
+    </nav>
+    <div class="account-actions" id="account-actions">
+      <button class="button button-quiet" data-open="login">Log in</button>
+      <button class="button button-dark" data-open="register">Create account <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="account-actions" id="signed-actions" hidden>
+      <span class="avatar" id="user-avatar">S</span><span class="user-name" id="user-name"></span>
+      <button class="button button-quiet" id="logout-button">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR CAMPUS, CONNECTED</p>
+        <h1>Lost something?<br><em>Let’s bring it home.</em></h1>
+        <p class="hero-subtitle">A little help from your campus community can make a big difference. Browse recent finds or tell us what you’re looking for.</p>
+        <div class="hero-actions"><button class="button button-lime" data-open="report">+ Report an item</button><a class="text-link" href="#listings">Explore listings <span>↓</span></a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-card art-card-back"><span class="art-spark">✳</span></div>
+        <div class="art-card art-card-front"><div class="card-photo"><span class="bag-handle"></span><span class="bag-body"></span></div><div class="art-label"><span>FOUND NEAR</span><strong>Somewhere close</strong></div><span class="art-check">✓</span></div>
+        <span class="float-star">✳</span><span class="float-ring"></span>
+      </div>
+      <div class="hero-footer"><span>GOOD THINGS FIND THEIR WAY BACK</span><span>MADE FOR THE SAI COMMUNITY&nbsp; · &nbsp;01 / 03</span></div>
+    </section>
+
+    <section class="listing-section" id="listings">
+      <div class="section-heading"><div><p class="eyebrow muted">THE COMMUNITY BOARD</p><h2>Recently reported</h2></div><button class="button button-outline" data-open="report">Post a listing <span>↗</span></button></div>
+      <div class="filters" role="search">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search an item, place, or detail…" aria-label="Search listings"></label>
+        <label class="select-wrap"><span class="sr-only">Category</span><select id="category-filter"><option value="">All categories</option><option>Electronics</option><option>ID &amp; Cards</option><option>Books</option><option>Clothing</option><option>Keys</option><option>Bags</option><option>Other</option></select><span>⌄</span></label>
+        <label class="select-wrap"><span class="sr-only">Listing type</span><select id="type-filter"><option value="">Lost &amp; found</option><option value="lost">Lost</option><option value="found">Found</option></select><span>⌄</span></label>
+        <label class="select-wrap"><span class="sr-only">Sort by date</span><select id="sort-filter"><option value="newest">Most recent</option><option value="oldest">Oldest first</option></select><span>⌄</span></label>
+      </div>
+      <div class="results-row"><span id="result-count">Loading listings…</span><span><i class="live-dot"></i> Updated as the community posts</span></div>
+      <div class="item-grid" id="item-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><span class="empty-icon">⌕</span><h3>No matching listings yet</h3><p>Try a different search, or post a listing to help someone else.</p><button class="button button-dark" data-open="report">Report an item</button></div>
+      <div class="community-note"><div class="note-icon">✳</div><div><strong>Be a good campus neighbour.</strong><p>Never share sensitive details publicly. A claimant should be able to describe the item to verify ownership.</p></div><span class="note-arrow">↗</span></div>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand" href="/"><span class="brand-mark">f</span><span>foundry<span class="brand-dot">.</span></span></a><span>A little community goes a long way.</span><span>SAI UNIVERSITY&nbsp; · &nbsp;CAMPUS COMMUNITY</span></footer>
+
+  <dialog id="app-dialog" class="app-dialog"><form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Close">×</button></form><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
